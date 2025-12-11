@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+
+@theme{
+  --breakpoint-xs: 480px;
+}
+
+@layer base{
+  body{
+    background: #000000;
+  }
+}
+
+@layer components{
+  .map{
+    @apply px-5;
+  }
+}
+@utility text-gradient {
+  @apply bg-linear-to-r from-[#D6C7FF] to-[#3267ee] bg-clip-text text-transparent;
+}
