@@ -1,67 +1,81 @@
-import { Card, CardContent, Button} from "@/components/ui/card";
+import { Card, CardContent } from "./components/ui/card";
+import { Button } from "./components/ui/button";
 import { useState } from "react";
+import type { ClassItem } from "./App";
 
-function ClassForm() {
+interface ClassFormProps {
+  onAdd: (item: ClassItem) => void;
+}
+function ClassForm({ onAdd }: ClassFormProps) {
   const [form, setForm] = useState({
-    class: "",
+    className: "",
     building: "",
     startTime: "",
     endTime: "",
   });
 
-  const update = (field, value) => {//
+  const update = (field: keyof ClassItem, value: string) => {
     setForm({ ...form, [field]: value });
   };
 
-  const submit = (e) => {
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    onAdd(form);//
-    setForm({ class: "", building: "", startTime: "", endTime: "" });
+    onAdd(form);
+    setForm({ className: "", building: "", startTime: "", endTime: "" });
   };
 
   return (
-    <div>
-      <Card className="border rounded-2xl shadow-sm">
-        <CardContent className="">
-          <h3>Add a class</h3>
-          <form onSubmit={submit} className="">
+    <Card className="border rounded-2xl shadow-sm max-w-80 h-fit">
+      <CardContent>
+        <h3 className="text-lg font-semibold mb-4">Add a Class</h3>
+        <form onSubmit={submit} className="flex flex-col gap-3">
+          <input
+            type="text"
+            placeholder="Class Name: COT 3100 001"
+            className="border p-2 rounded"
+            value={form.className}
+            onChange={(e) => update("className", e.target.value)}
+            required
+          />
+
+          <input
+            type="text"
+            placeholder="Building Name: CMC 141"
+            className="border p-2 rounded"
+            value={form.building}
+            onChange={(e) => update("building", e.target.value)}
+            required
+          />
+
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+            <label>Start Time:</label>
             <input
-              type="text"
-              placeholder="Calc 1"
+              type="time"
               className="border p-2 rounded"
-              value={form.class}
-              onChange={(e) => update("class", e.target.value)}
+              value={form.startTime}
+              onChange={(e) => update("startTime", e.target.value)}
               required
             />
-            <input
-              type="text"
-              placeholder="CMC 114"
-              className="border p-2 rounded"
-              value={form.building}
-              onChange={(e) => update("building", e.target.value)}
-              required
-            />
-            <div className="grid gird-cols-2 gap-2">
-              <input
-                type="time"
-                className="border p-2 rounded"
-                value={form.startTime}
-                onChange={(e) => update("startTime", e.target.value)}
-                required
-              />
-              <input
-                type="time"
-                className="border p-2 rounded"
-                value={form.endTime}
-                onChange={(e) => update("endTime", e.target.value)}
-                required
-              />
             </div>
-            <Button type="submit">Add Class</Button>
-          </form>
-        </CardContent>
-      </Card>
-    </div>
+            <div>
+            <label>End Time:</label>
+            <input
+              type="time"
+              className="border p-2 rounded"
+              value={form.endTime}
+              onChange={(e) => update("endTime", e.target.value)}
+              required
+            />
+            </div>
+          </div>
+
+          <Button type="submit" className="mt-2">
+            Add Class
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
   );
 }
 

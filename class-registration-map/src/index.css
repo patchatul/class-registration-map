@@ -18,9 +18,7 @@
     @apply px-5;
   }
 }
-@utility text-gradient {
-  @apply bg-linear-to-r from-[#D6C7FF] to-[#3267ee] bg-clip-text text-transparent;
-}
+
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
