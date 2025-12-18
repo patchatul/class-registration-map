@@ -1,18 +1,18 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "./components/ui/button";
+import { Card, CardContent } from "./components/ui/card";
 import { Plus, Trash } from "lucide-react";
 
 interface ClassItem {
   className: string;
   building: string;
-  startTime:string;
-  endTime:string;
+  startTime: string;
+  endTime: string;
 }
 function App() {
-  const [plans, setPlans] = useState<string[]>(["Plan 1", "Plan 2", "Plan 3"]); //init plans
+  const [plans, setPlans] = useState<string[]>(["Plan 1", "Plan 2", "Plan 3"]); 
   const [activePlan, setActivePlan] = useState<number>(0);
-  const [classes, setClasses] = useState<string[]>([]);
+  const [classes, setClasses] = useState<ClassItem[]>([]);
 
   const addPlan = () => {
     setPlans([...plans, `Plan ${plans.length + 1}`]);
@@ -28,11 +28,11 @@ function App() {
 
   return (
     <div className="flex h-screen">
-      <Sidebar
+      <Sidebar 
         plans={plans}
         activePlan={activePlan}
         onSelect={setActivePlan}
-        addPlan={addPlan}
+        addPlan={addPlan} //add toggle show button+func later
       />
 
       <div className="flex-1 p-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -42,10 +42,10 @@ function App() {
     </div>
   );
 }
-interface SidebarProps{
+interface SidebarProps {
   plans: string[];
   activePlan: number;
-  onSelect: (index: number) =>void;
+  onSelect: (index: number) => void;
   addPlan: () => void;
 }
 function Sidebar({ plans, activePlan, onSelect, addPlan }: SidebarProps) {
@@ -72,8 +72,8 @@ function Sidebar({ plans, activePlan, onSelect, addPlan }: SidebarProps) {
     </div>
   );
 }
-interface ClassFormProps{
-  onAdd: (item:ClassItem)=> void;
+interface ClassFormProps {
+  onAdd: (item: ClassItem) => void;
 }
 function ClassForm({ onAdd }: ClassFormProps) {
   const [form, setForm] = useState({
@@ -133,18 +133,20 @@ function ClassForm({ onAdd }: ClassFormProps) {
             />
           </div>
 
-          <Button type="submit" className="mt-2">Add Class</Button>
+          <Button type="submit" className="mt-2">
+            Add Class
+          </Button>
         </form>
       </CardContent>
     </Card>
   );
 }
 
-interface ClassListProps{
+interface ClassListProps {
   classes: ClassItem[];
-  onDelete: (index:number) =>void;
+  onDelete: (index: number) => void;
 }
-function ClassList({ classes, onDelete }:ClassListProps) {
+function ClassList({ classes, onDelete }: ClassListProps) {
   return (
     <Card className="border rounded-2xl shadow-sm">
       <CardContent className="p-4">
@@ -152,26 +154,37 @@ function ClassList({ classes, onDelete }:ClassListProps) {
 
         <div className="flex flex-col gap-3">
           {classes.map((c, i) => (
-            <div key={i} className="border p-3 rounded-xl flex justify-between items-center">
+            <div
+              key={i}
+              className="border p-3 rounded-xl flex justify-between items-center"
+            >
               <div>
                 <p className="font-semibold">{c.className}</p>
                 <p className="text-sm text-gray-600">{c.building}</p>
-                <p className="text-sm">{c.startTime} - {c.endTime}</p>
+                <p className="text-sm">
+                  {c.startTime} - {c.endTime}
+                </p>
               </div>
-              <Button variant="destructive" size="icon" onClick={() => onDelete(i)}>
+              <Button
+                variant="destructive"
+                size="icon"
+                onClick={() => onDelete(i)}
+              >
                 <Trash size={16} />
               </Button>
             </div>
           ))}
 
           {classes.length === 0 && (
-            <p className="text-muted-foreground text-sm text-center">No classes yet.</p>
+            <p className="text-muted-foreground text-sm text-center">
+              No classes yet.
+            </p>
           )}
         </div>
       </CardContent>
     </Card>
   );
+//function Map(){return()}
 }
 
-
-export default App
+export default App;
