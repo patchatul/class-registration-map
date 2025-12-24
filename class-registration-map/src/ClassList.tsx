@@ -11,10 +11,8 @@ interface ClassListProps {
 }
 
 function ClassList({ classes, planName, onDelete }: ClassListProps) {
-
-
   return (
-    <Card className="border rounded-2xl shadow-sm max-w-80 h-fit mb-4">
+    <Card className="border rounded-2xl shadow-sm max-w-70 h-fit mb-4">
       <CardContent>
         <h3 className="text-lg font-semibold mb-4">Classes in {planName}</h3>
 

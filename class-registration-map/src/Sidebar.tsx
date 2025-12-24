@@ -1,4 +1,4 @@
-import { Button } from "./components/ui/button"; 
+import { Button } from "./components/ui/button";
 import { Plus, ChevronRight, ChevronLeft } from "lucide-react";
 import { useState } from "react";
 
@@ -9,17 +9,24 @@ interface SidebarProps {
   addPlan: () => void;
 }
 function Sidebar({ plans, activePlan, onSelect, addPlan }: SidebarProps) {
-
   const [collapseSidebar, setCollapseSidebar] = useState(false);
 
   return (
-    <div className={`h-screen border-r bg-white shadow-sm flex flex-col gap-4 p-3
-        ${collapseSidebar ? "w-16" : "w-48"}`}> 
-
+    <div
+      className={`h-screen border-r bg-white shadow-sm flex flex-col gap-4 p-3
+        ${collapseSidebar ? "w-14" : "w-36"}`}
+    >
       <div className="flex items-center justify-around">
         {!collapseSidebar && <h2 className="font-bold">Your Plans</h2>}
-        <button onClick={() => setCollapseSidebar(!collapseSidebar)} className="rounded p-1 hover:bg-gray-200">
-          {collapseSidebar ? <ChevronRight size={18} /> : <ChevronLeft size={18}  />}
+        <button
+          onClick={() => setCollapseSidebar(!collapseSidebar)}
+          className="rounded p-1 hover:bg-gray-200"
+        >
+          {collapseSidebar ? (
+            <ChevronRight size={18} />
+          ) : (
+            <ChevronLeft size={18} />
+          )}
         </button>
       </div>
 
