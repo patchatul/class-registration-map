@@ -1,5 +1,6 @@
 import { Button } from "./components/ui/button"; 
-import { Plus } from "lucide-react";
+import { Plus, ChevronRight, ChevronLeft } from "lucide-react";
+import { useState } from "react";
 
 interface SidebarProps {
   plans: string[];
@@ -8,9 +9,20 @@ interface SidebarProps {
   addPlan: () => void;
 }
 function Sidebar({ plans, activePlan, onSelect, addPlan }: SidebarProps) {
+
+  const [collapseSidebar, setCollapseSidebar] = useState(false);
+
   return (
-    <div className="max-w-40 border-r p-4 bg-white shadow-sm flex flex-col gap-4 min-h-screen"> 
-      <h2 className="text-xl font-bold">Your Plans</h2>
+    <div className={`h-screen border-r bg-white shadow-sm flex flex-col gap-4 p-3
+        ${collapseSidebar ? "w-16" : "w-48"}`}> 
+
+      <div className="flex items-center justify-around">
+        {!collapseSidebar && <h2 className="font-bold">Your Plans</h2>}
+        <button onClick={() => setCollapseSidebar(!collapseSidebar)} className="rounded p-1 hover:bg-gray-200">
+          {collapseSidebar ? <ChevronRight size={18} /> : <ChevronLeft size={18}  />}
+        </button>
+      </div>
+
       <div className="flex flex-col gap-2">
         {plans.map((p, i) => (
           <Button
@@ -19,13 +31,13 @@ function Sidebar({ plans, activePlan, onSelect, addPlan }: SidebarProps) {
             onClick={() => onSelect(i)}
             className="w-full"
           >
-            {p}
+            {collapseSidebar ? i + 1 : p}
           </Button>
         ))}
       </div>
 
       <Button onClick={addPlan} className="flex items-center gap-2 mt-auto">
-        <Plus size={16} /> Add Plan
+        <Plus size={16} /> {collapseSidebar ? "" : "Add Plan"}
       </Button>
     </div>
   );

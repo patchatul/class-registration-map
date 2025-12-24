@@ -6,13 +6,17 @@ import type { ClassItem } from "./App";
 
 interface ClassListProps {
   classes: ClassItem[];
+  planName: string;
   onDelete: (index: number) => void;
 }
-function ClassList({ classes, onDelete }: ClassListProps) {
+
+function ClassList({ classes, planName, onDelete }: ClassListProps) {
+
+
   return (
     <Card className="border rounded-2xl shadow-sm max-w-80 h-fit mb-4">
-      <CardContent >
-        <h3 className="text-lg font-semibold mb-4">Classes in This Plan</h3>
+      <CardContent>
+        <h3 className="text-lg font-semibold mb-4">Classes in {planName}</h3>
 
         <div className="flex flex-col gap-3">
           {classes.map((c, i) => (
@@ -23,9 +27,12 @@ function ClassList({ classes, onDelete }: ClassListProps) {
               <div>
                 <p className="font-semibold">{c.className}</p>
                 <p className="text-sm text-gray-600">{c.building}</p>
-                <p className="text-sm">
-                  {c.startTime} - {c.endTime}
-                </p>
+                <div className="flex flex-inline gap-1">
+                  <p className="text-sm text-gray-600">{c.days}</p>
+                  <p className="text-sm">
+                    {c.startTime} - {c.endTime}
+                  </p>
+                </div>
               </div>
               <Button
                 variant="destructive"
@@ -47,4 +54,4 @@ function ClassList({ classes, onDelete }: ClassListProps) {
     </Card>
   );
 }
-export default ClassList
+export default ClassList;

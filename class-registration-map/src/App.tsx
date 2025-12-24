@@ -6,27 +6,42 @@ import ClassList from "./ClassList";
 export interface ClassItem {
   className: string;
   building: string;
+  days: string[];
   startTime: string;
   endTime: string;
 } 
 
 function App() {
   const [plans, setPlans] = useState<string[]>(["Plan 1", "Plan 2"]); 
+  const [classesByPlan, setClassesByPlan] = useState<
+  Record<number, ClassItem[]>
+>({
+  0: [],
+  1: [],
+});
   const [activePlan, setActivePlan] = useState<number>(0);
-  const [classes, setClasses] = useState<ClassItem[]>([]);
-  
+
+  const activePlanName = plans[activePlan];
+ const activeClasses = classesByPlan[activePlan] ?? [];
 
   const addPlan = () => {
+    const newIndex = plans.length;
     setPlans([...plans, `Plan ${plans.length + 1}`]);
+    setClassesByPlan({ ...classesByPlan, [newIndex]: [] });
   };
+const addClass = (item: ClassItem) => {
+  setClassesByPlan({
+    ...classesByPlan,
+    [activePlan]: [...activeClasses, item],
+  });
+};
 
-  const addClass = (newClass: ClassItem) => {
-    setClasses([...classes, newClass]); //
-  };
-
-  const deleteClass = (index: number) => {
-    setClasses(classes.filter((_, i) => i !== index));
-  };
+const deleteClass = (index: number) => {
+  setClassesByPlan({
+    ...classesByPlan,
+    [activePlan]: activeClasses.filter((_, i) => i !== index),
+  });
+};
 
   return (
     <div className="flex h-screen">
@@ -38,7 +53,7 @@ function App() {
       />
 
       <div className="p-4 flex-1 flex-col gap-5">
-        <ClassList classes={classes} onDelete={deleteClass} />
+        <ClassList classes={activeClasses} planName={activePlanName} onDelete={deleteClass} />
         <ClassForm onAdd={addClass} />
       </div>
     </div>
