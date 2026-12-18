@@ -1,55 +1,86 @@
-import { Card, CardContent } from "./components/ui/card";
-import { Trash } from "lucide-react";
-import { Button } from "./components/ui/button";
-
-import type { ClassItem } from "./App";
+import { Trash2, TriangleAlert } from "lucide-react";
+import type { ClassItem } from "./types";
+import MeetingLine from "./MeetingLine";
+import { classLabel } from "./lib/schedule";
+import { colorOf } from "./lib/colors";
 
 interface ClassListProps {
   classes: ClassItem[];
-  planName: string;
-  onDelete: (index: number) => void;
+  conflicts: Set<string>;
+  selectedId: string | null;
+  onSelect: (id: string) => void;
+  onDelete: (id: string) => void;
 }
 
-function ClassList({ classes, planName, onDelete }: ClassListProps) {
+function ClassList({ classes, conflicts, selectedId, onSelect, onDelete }: ClassListProps) {
   return (
-    <Card className="border rounded-2xl shadow-sm max-w-70 h-fit mb-4">
-      <CardContent>
-        <h3 className="text-lg font-semibold mb-4">Classes in {planName}</h3>
+    <section className="flex flex-col gap-2">
+      <h2 className="text-sm text-muted-foreground uppercase tracking-wide">
+        Classes in this plan
+      </h2>
 
-        <div className="flex flex-col gap-3">
-          {classes.map((c, i) => (
-            <div
-              key={i}
-              className="border p-3 rounded-xl flex justify-between items-center"
-            >
-              <div>
-                <p className="font-semibold">{c.className}</p>
-                <p className="text-sm text-gray-600">{c.building}</p>
-                <div className="flex flex-inline gap-1">
-                  <p className="text-sm text-gray-600">{c.days}</p>
-                  <p className="text-sm">
-                    {c.startTime} - {c.endTime}
+      {classes.length === 0 && (
+        <p className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground text-center bg-white">
+          No classes yet. Search for a course above to start your plan.
+        </p>
+      )}
+
+      {classes.map((c) => {
+        const color = colorOf(c);
+        const selected = selectedId === c.id;
+        const conflict = conflicts.has(c.id);
+        return (
+          <div
+            key={c.id}
+            onClick={() => onSelect(c.id)}
+            className={`group relative flex cursor-pointer overflow-hidden rounded-xl border bg-white transition-shadow hover:shadow-md
+              ${selected ? "ring-2 ring-[var(--usf-gold)] shadow-md" : ""}
+              ${conflict ? "border-red-300" : ""}`}
+          >
+            <span className="w-1.5 shrink-0" style={{ background: color.border }} />
+            <div className="flex-1 p-3 min-w-0">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="leading-tight" style={{ color: color.text }}>
+                    {classLabel(c)}
+                    {c.credits ? (
+                      <span className="ml-1.5 text-xs font-normal text-muted-foreground">{c.credits} cr</span>
+                    ) : null}
                   </p>
+                  {c.title && <p className="text-xs text-muted-foreground truncate">{c.title}</p>}
                 </div>
+                <button
+                  aria-label={`Delete ${classLabel(c)}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onDelete(c.id);
+                  }}
+                  className="grid place-items-center size-7 shrink-0 rounded-md text-muted-foreground hover:bg-red-50 hover:text-red-600"
+                >
+                  <Trash2 size={15} />
+                </button>
               </div>
-              <Button
-                variant="destructive"
-                size="icon"
-                onClick={() => onDelete(i)}
-              >
-                <Trash size={16} />
-              </Button>
+              <div className="mt-1.5 flex flex-col gap-1">
+                {c.meetings.map((m, i) => (
+                  <MeetingLine key={i} meeting={m} />
+                ))}
+              </div>
+              {(c.crn || conflict) && (
+                <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
+                  {c.crn && <span className="text-muted-foreground">CRN {c.crn}</span>}
+                  {conflict && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 text-red-700">
+                      <TriangleAlert size={11} /> Time conflict
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
-          ))}
-
-          {classes.length === 0 && (
-            <p className="text-muted-foreground text-sm text-center">
-              No classes yet.
-            </p>
-          )}
-        </div>
-      </CardContent>
-    </Card>
+          </div>
+        );
+      })}
+    </section>
   );
 }
+
 export default ClassList;

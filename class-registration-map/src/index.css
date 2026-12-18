@@ -9,13 +9,49 @@
 
 @layer base{
   body{
-    background: #000000;
+    background: #f3f6f4; /* light green-gray page behind the white cards */
   }
 }
 
 @layer components{
   .map{
     @apply px-5;
+  }
+
+  /* Brief fade each time the plan is auto-saved */
+  .save-flash{
+    animation: save-flash 0.8s ease-out;
+  }
+  @keyframes save-flash{
+    from{ opacity: 0.2; }
+    to{ opacity: 1; }
+  }
+
+  /* Red destination dot on the map (numbered in class order) */
+  .usf-pin{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    border-radius: 9999px;
+    background: #d32f2f;
+    color: #fff;
+    font: 400 13px/1 system-ui, sans-serif;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+  }
+  .usf-pin--selected{
+    outline: 3px solid var(--usf-gold);
+    transform: scale(1.15);
+  }
+  .usf-pin--static{
+    flex-shrink: 0;
+    min-width: 26px;
+    height: 26px;
+    font-size: 12px;
+    box-shadow: none;
   }
 }
 
@@ -63,24 +99,26 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
+  --usf-green: #006747;
+  --usf-gold: #cfc493;
+  --background: #f3f6f4;
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: #006747; /* USF green */
+  --primary-foreground: #ffffff;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --accent: #e6f0ec; /* light USF green tint */
+  --accent-foreground: #004c35;
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: #006747;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -88,12 +126,12 @@
   --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary: #006747;
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-ring: #006747;
 }
 
 .dark {

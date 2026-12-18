@@ -1,0 +1,842 @@
+[
+ {
+  "code": "ACS",
+  "name": "Benjamin Mendick Hope Lodge",
+  "lat": 28.062726,
+  "lng": -82.420241
+ },
+ {
+  "code": "ALC",
+  "name": "Alumni Center",
+  "lat": 28.055961,
+  "lng": -82.410274
+ },
+ {
+  "code": "ALN",
+  "name": "John & Grace Allen / Welcome Center",
+  "lat": 28.061572,
+  "lng": -82.413213
+ },
+ {
+  "code": "ALZ",
+  "name": "Johnnie B. Byrd, Sr. Alzheimer's Center",
+  "lat": 28.068275,
+  "lng": -82.417694
+ },
+ {
+  "code": "ATH",
+  "name": "Lee Roy Selmon Athletics Center",
+  "lat": 28.060726,
+  "lng": -82.405242
+ },
+ {
+  "code": "AUX",
+  "name": "Auxiliary Services",
+  "lat": 28.068186,
+  "lng": -82.408358
+ },
+ {
+  "code": "BBP",
+  "name": "Pam & Les Muma Basketball Practice Center",
+  "lat": 28.058599,
+  "lng": -82.406497
+ },
+ {
+  "code": "BDG",
+  "name": "Richard A. Beard Parking Facility",
+  "lat": 28.058701,
+  "lng": -82.417103
+ },
+ {
+  "code": "BEH",
+  "name": "Behavioral Sciences Building",
+  "lat": 28.062036,
+  "lng": -82.410112
+ },
+ {
+  "code": "BKS",
+  "name": "USF Bookstore",
+  "lat": 28.063491,
+  "lng": -82.412531
+ },
+ {
+  "code": "BPB",
+  "name": "Research & Development",
+  "lat": 28.056037,
+  "lng": -82.415076
+ },
+ {
+  "code": "BSF",
+  "name": "Bioscience Building",
+  "lat": 28.060636,
+  "lng": -82.414648
+ },
+ {
+  "code": "BSN",
+  "name": "USF Muma College of Business",
+  "lat": 28.058319,
+  "lng": -82.409783
+ },
+ {
+  "code": "CAM",
+  "name": "Contemporary Art Museum",
+  "lat": 28.063496,
+  "lng": -82.41555
+ },
+ {
+  "code": "CBG",
+  "name": "Collins Boulevard Parking Facility",
+  "lat": 28.061535,
+  "lng": -82.411969
+ },
+ {
+  "code": "CCG",
+  "name": "Moffitt Parking Garage #1",
+  "lat": 28.06548,
+  "lng": -82.4221
+ },
+ {
+  "code": "CEE",
+  "name": "Center for Econ. Education",
+  "lat": 28.061087,
+  "lng": -82.410773
+ },
+ {
+  "code": "CGS",
+  "name": "Patel Center for Global Solutions",
+  "lat": 28.05514,
+  "lng": -82.408549
+ },
+ {
+  "code": "CHE",
+  "name": "Chemistry",
+  "lat": 28.061353,
+  "lng": -82.415423
+ },
+ {
+  "code": "CHG",
+  "name": "Crescent Hill Parking Garage",
+  "lat": 28.065121,
+  "lng": -82.412098
+ },
+ {
+  "code": "CIC",
+  "name": "Campus Information Center",
+  "lat": 28.055662,
+  "lng": -82.412624
+ },
+ {
+  "code": "CIS",
+  "name": "Communication and Information Sciences",
+  "lat": 28.058516,
+  "lng": -82.411135
+ },
+ {
+  "code": "CMC",
+  "name": "College of Arts & Sciences Multidisciplinary Complex",
+  "lat": 28.059743,
+  "lng": -82.414955
+ },
+ {
+  "code": "CMS",
+  "name": "Childrens Medical Services",
+  "lat": 28.066308,
+  "lng": -82.425189
+ },
+ {
+  "code": "CPH",
+  "name": "College of Public Health",
+  "lat": 28.067316,
+  "lng": -82.424679
+ },
+ {
+  "code": "CPR",
+  "name": "Cooper Hall Arts and Sciences Building",
+  "lat": 28.059622,
+  "lng": -82.410781
+ },
+ {
+  "code": "CPT",
+  "name": "Central Plant",
+  "lat": 28.065232,
+  "lng": -82.415841
+ },
+ {
+  "code": "CRS",
+  "name": "Central Receiving and Storage",
+  "lat": 28.065657,
+  "lng": -82.417201
+ },
+ {
+  "code": "CUTR",
+  "name": "Center for Urban Transportation Research",
+  "lat": 28.058569,
+  "lng": -82.41633
+ },
+ {
+  "code": "CWY",
+  "name": "CW Bill Young Hall",
+  "lat": 28.061342,
+  "lng": -82.408184
+ },
+ {
+  "code": "DAC",
+  "name": "Anchin Center",
+  "lat": 28.060716,
+  "lng": -82.410839
+ },
+ {
+  "code": "DHB",
+  "name": "Department of Health Building",
+  "lat": 28.057435,
+  "lng": -82.420335
+ },
+ {
+  "code": "DIN",
+  "name": "Champion's Choice Dining",
+  "lat": 28.05971,
+  "lng": -82.407305
+ },
+ {
+  "code": "DUP",
+  "name": "Bull Runner Office",
+  "lat": 28.066847,
+  "lng": -82.41691
+ },
+ {
+  "code": "EDU",
+  "name": "College of Education",
+  "lat": 28.060352,
+  "lng": -82.410738
+ },
+ {
+  "code": "ENA",
+  "name": "Engineering Teaching Auditorium",
+  "lat": 28.059961,
+  "lng": -82.415909
+ },
+ {
+  "code": "ENB",
+  "name": "Engineering Building II",
+  "lat": 28.058772,
+  "lng": -82.415399
+ },
+ {
+  "code": "ENC",
+  "name": "Engineering Building III",
+  "lat": 28.058816,
+  "lng": -82.414508
+ },
+ {
+  "code": "ENG",
+  "name": "Edgar W Kopp Engineering Building",
+  "lat": 28.059472,
+  "lng": -82.415901
+ },
+ {
+  "code": "FAD",
+  "name": "Dance",
+  "lat": 28.063939,
+  "lng": -82.415076
+ },
+ {
+  "code": "FAH",
+  "name": "Fine Arts and Music",
+  "lat": 28.063075,
+  "lng": -82.41659
+ },
+ {
+  "code": "FAO",
+  "name": "Faculty Office Building",
+  "lat": 28.061454,
+  "lng": -82.410122
+ },
+ {
+  "code": "FAS",
+  "name": "Fine Arts Studio",
+  "lat": 28.064015,
+  "lng": -82.416623
+ },
+ {
+  "code": "FIT",
+  "name": "The Fit Health & Wellness Center",
+  "lat": 28.067356,
+  "lng": -82.411199
+ },
+ {
+  "code": "FPC",
+  "name": "Planning & Construction",
+  "lat": 28.065488,
+  "lng": -82.414979
+ },
+ {
+  "code": "FSB",
+  "name": "",
+  "lat": 28.060319,
+  "lng": -82.40979
+ },
+ {
+  "code": "HAA",
+  "name": "Holly A",
+  "lat": 28.065991,
+  "lng": -82.411069
+ },
+ {
+  "code": "HAB",
+  "name": "Holly B",
+  "lat": 28.06599,
+  "lng": -82.410278
+ },
+ {
+  "code": "HAC",
+  "name": "Holly Housing Building C",
+  "lat": 28.066146,
+  "lng": -82.409485
+ },
+ {
+  "code": "HAD",
+  "name": "Holly Housing Building D",
+  "lat": 28.065284,
+  "lng": -82.411451
+ },
+ {
+  "code": "HAE",
+  "name": "Holly Housing Building E",
+  "lat": 28.065288,
+  "lng": -82.410893
+ },
+ {
+  "code": "HAF",
+  "name": "Holly Housing Building F",
+  "lat": 28.065292,
+  "lng": -82.410447
+ },
+ {
+  "code": "HAG",
+  "name": "Holly Housing Building G",
+  "lat": 28.065438,
+  "lng": -82.409672
+ },
+ {
+  "code": "HAH",
+  "name": "North Campus Mail Center",
+  "lat": 28.065437,
+  "lng": -82.41118
+ },
+ {
+  "code": "HAJ",
+  "name": "Holly Housing Building J",
+  "lat": 28.065735,
+  "lng": -82.409966
+ },
+ {
+  "code": "HAL",
+  "name": "Holly L",
+  "lat": 28.066223,
+  "lng": -82.410444
+ },
+ {
+  "code": "HAM",
+  "name": "Holly M",
+  "lat": 28.066223,
+  "lng": -82.41089
+ },
+ {
+  "code": "HMS",
+  "name": "USF School of Architecture and Community Design",
+  "lat": 28.06086,
+  "lng": -82.40933
+ },
+ {
+  "code": "HON",
+  "name": "Judy Genshaft Honors College",
+  "lat": 28.059601,
+  "lng": -82.409401
+ },
+ {
+  "code": "IDR",
+  "name": "Research & Development",
+  "lat": 28.056742,
+  "lng": -82.415823
+ },
+ {
+  "code": "ISA",
+  "name": "Interdisciplinary Sciences",
+  "lat": 28.061524,
+  "lng": -82.414331
+ },
+ {
+  "code": "JPH",
+  "name": "Juniper-Poplar Hall",
+  "lat": 28.059823,
+  "lng": -82.418707
+ },
+ {
+  "code": "LDG",
+  "name": "Laurel Drive Parking Facility",
+  "lat": 28.066813,
+  "lng": -82.418288
+ },
+ {
+  "code": "LIB",
+  "name": "University Library",
+  "lat": 28.059562,
+  "lng": -82.412256
+ },
+ {
+  "code": "LRC",
+  "name": "Lawton and Rhea Chiles Center",
+  "lat": 28.068165,
+  "lng": -82.423821
+ },
+ {
+  "code": "LSA",
+  "name": "Life Science Annex",
+  "lat": 28.061339,
+  "lng": -82.417357
+ },
+ {
+  "code": "MAA",
+  "name": "Magnolia Apts Building A",
+  "lat": 28.058326,
+  "lng": -82.418963
+ },
+ {
+  "code": "MAB",
+  "name": "Magnolia Apartments Building B",
+  "lat": 28.058329,
+  "lng": -82.4181
+ },
+ {
+  "code": "MAC",
+  "name": "Magnolia Apts Building C",
+  "lat": 28.058674,
+  "lng": -82.419168
+ },
+ {
+  "code": "MAD",
+  "name": "Magnolia Apts Building D",
+  "lat": 28.058678,
+  "lng": -82.418755
+ },
+ {
+  "code": "MAE",
+  "name": "Magnolia Apts Building E",
+  "lat": 28.058678,
+  "lng": -82.418353
+ },
+ {
+  "code": "MAF",
+  "name": "Magnolia Apts Building F",
+  "lat": 28.058671,
+  "lng": -82.417919
+ },
+ {
+  "code": "MAG",
+  "name": "Magnolia Apts Building G",
+  "lat": 28.059091,
+  "lng": -82.418947
+ },
+ {
+  "code": "MCB",
+  "name": "Muriel Rothman Clinic Building",
+  "lat": 28.064934,
+  "lng": -82.421866
+ },
+ {
+  "code": "MCC",
+  "name": "H. Lee Moffitt Cancer Center",
+  "lat": 28.064061,
+  "lng": -82.421445
+ },
+ {
+  "code": "MDA",
+  "name": "USF Health Clinics",
+  "lat": 28.064872,
+  "lng": -82.424884
+ },
+ {
+  "code": "MDC",
+  "name": "USF Health Morsani College of Medicine",
+  "lat": 28.063685,
+  "lng": -82.424485
+ },
+ {
+  "code": "MDF",
+  "name": "Medical Faculty Office Building",
+  "lat": 28.066363,
+  "lng": -82.41957
+ },
+ {
+  "code": "MDH",
+  "name": "Carol & Frank Morsani Center for Advanced Health Care",
+  "lat": 28.067015,
+  "lng": -82.419649
+ },
+ {
+  "code": "MDL",
+  "name": "USF Health Student Group Learning",
+  "lat": 28.063053,
+  "lng": -82.424414
+ },
+ {
+  "code": "MDN",
+  "name": "College of Nursing",
+  "lat": 28.064749,
+  "lng": -82.42416
+ },
+ {
+  "code": "MDO",
+  "name": "Eye Institute",
+  "lat": 28.065028,
+  "lng": -82.419435
+ },
+ {
+  "code": "MDT",
+  "name": "USF Health - Psychiatry, School of Physical Therapy",
+  "lat": 28.068206,
+  "lng": -82.418905
+ },
+ {
+  "code": "MFB",
+  "name": "Moffitt Faculty Building",
+  "lat": 28.063417,
+  "lng": -82.421429
+ },
+ {
+  "code": "MGS",
+  "name": "Moffitt Parking Garage #2",
+  "lat": 28.063262,
+  "lng": -82.421284
+ },
+ {
+  "code": "MHA",
+  "name": "Westside Conference Center",
+  "lat": 28.067202,
+  "lng": -82.423636
+ },
+ {
+  "code": "MHB",
+  "name": "Physical Plant",
+  "lat": 28.066463,
+  "lng": -82.422796
+ },
+ {
+  "code": "MHC",
+  "name": "Florida Mental Health Institute",
+  "lat": 28.067854,
+  "lng": -82.422917
+ },
+ {
+  "code": "MHF",
+  "name": "Child and Family Studies Center",
+  "lat": 28.067396,
+  "lng": -82.421283
+ },
+ {
+  "code": "MPA",
+  "name": "Maple Suites Building A",
+  "lat": 28.065174,
+  "lng": -82.408421
+ },
+ {
+  "code": "MPB",
+  "name": "Maple Suites Building B",
+  "lat": 28.065384,
+  "lng": -82.408766
+ },
+ {
+  "code": "MPC",
+  "name": "Maple Suites Building C",
+  "lat": 28.065191,
+  "lng": -82.409419
+ },
+ {
+  "code": "MPD",
+  "name": "Maple Suites Building D",
+  "lat": 28.065169,
+  "lng": -82.409157
+ },
+ {
+  "code": "MRC",
+  "name": "Moffitt Research Building",
+  "lat": 28.065609,
+  "lng": -82.419563
+ },
+ {
+  "code": "MSC",
+  "name": "Phyllis P Marshall Center",
+  "lat": 28.063733,
+  "lng": -82.413426
+ },
+ {
+  "code": "MUS",
+  "name": "School of Music",
+  "lat": 28.064662,
+  "lng": -82.418179
+ },
+ {
+  "code": "NEC",
+  "name": "Continuing Education",
+  "lat": 28.068121,
+  "lng": -82.424856
+ },
+ {
+  "code": "NES",
+  "name": "Natural and Environmental Sciences",
+  "lat": 28.061685,
+  "lng": -82.415223
+ },
+ {
+  "code": "NTA",
+  "name": "Nanotech Center",
+  "lat": 28.059973,
+  "lng": -82.416278
+ },
+ {
+  "code": "OPM",
+  "name": "Facilities Management",
+  "lat": 28.065283,
+  "lng": -82.415078
+ },
+ {
+  "code": "PCD",
+  "name": "Psychology and Communication Disorders Building",
+  "lat": 28.063744,
+  "lng": -82.418583
+ },
+ {
+  "code": "PED",
+  "name": "Physical Education Building",
+  "lat": 28.061284,
+  "lng": -82.407657
+ },
+ {
+  "code": "PPA",
+  "name": "USF Post Office",
+  "lat": 28.065499,
+  "lng": -82.414612
+ },
+ {
+  "code": "PRS",
+  "name": "Lifsey House",
+  "lat": 28.055702,
+  "lng": -82.411713
+ },
+ {
+  "code": "PTA",
+  "name": "Parking and Transportation Services",
+  "lat": 28.066007,
+  "lng": -82.416969
+ },
+ {
+  "code": "PTB",
+  "name": "Parking and Transportation Services",
+  "lat": 28.066036,
+  "lng": -82.416741
+ },
+ {
+  "code": "RAR",
+  "name": "Argos Center",
+  "lat": 28.064435,
+  "lng": -82.410429
+ },
+ {
+  "code": "RBC",
+  "name": "Castor Hall",
+  "lat": 28.063898,
+  "lng": -82.411059
+ },
+ {
+  "code": "RBE",
+  "name": "Beta Hall",
+  "lat": 28.064949,
+  "lng": -82.409341
+ },
+ {
+  "code": "RBN",
+  "name": "Beacon Hall",
+  "lat": 28.067368,
+  "lng": -82.41258
+ },
+ {
+  "code": "RCA",
+  "name": "Cypress Hall Building A",
+  "lat": 28.06604,
+  "lng": -82.409018
+ },
+ {
+  "code": "RCB",
+  "name": "Cypress Hall Buildng B",
+  "lat": 28.066146,
+  "lng": -82.408489
+ },
+ {
+  "code": "RCC",
+  "name": "Cypress Apartments Building C",
+  "lat": 28.067224,
+  "lng": -82.408277
+ },
+ {
+  "code": "RCD",
+  "name": "Cypress Apartments Building D",
+  "lat": 28.067241,
+  "lng": -82.408649
+ },
+ {
+  "code": "RCE",
+  "name": "Cypress Apartments Building E",
+  "lat": 28.066723,
+  "lng": -82.408857
+ },
+ {
+  "code": "REC",
+  "name": "Campus Recreation Center",
+  "lat": 28.060484,
+  "lng": -82.407428
+ },
+ {
+  "code": "REN",
+  "name": "Endeavor Hall",
+  "lat": 28.066132,
+  "lng": -82.411463
+ },
+ {
+  "code": "RHN",
+  "name": "Horizon Hall",
+  "lat": 28.066718,
+  "lng": -82.41242
+ },
+ {
+  "code": "RJH",
+  "name": "Juniper Hall",
+  "lat": 28.059798,
+  "lng": -82.418296
+ },
+ {
+  "code": "RKO",
+  "name": "Kosove Hall",
+  "lat": 28.064611,
+  "lng": -82.411378
+ },
+ {
+  "code": "RPH",
+  "name": "Poplar Hall",
+  "lat": 28.059769,
+  "lng": -82.418988
+ },
+ {
+  "code": "RPN",
+  "name": "Pinnacle Hall",
+  "lat": 28.066135,
+  "lng": -82.412522
+ },
+ {
+  "code": "RSU",
+  "name": "Summit Hall",
+  "lat": 28.066728,
+  "lng": -82.41125
+ },
+ {
+  "code": "SCA",
+  "name": "Science Center",
+  "lat": 28.06046,
+  "lng": -82.415948
+ },
+ {
+  "code": "SEC",
+  "name": "SE Chiller Plant",
+  "lat": 28.059246,
+  "lng": -82.407461
+ },
+ {
+  "code": "SHS",
+  "name": "Student Health Services",
+  "lat": 28.063445,
+  "lng": -82.411983
+ },
+ {
+  "code": "SOC",
+  "name": "Social Sciences Building",
+  "lat": 28.061451,
+  "lng": -82.409344
+ },
+ {
+  "code": "SRB",
+  "name": "Stabile Research Building",
+  "lat": 28.065637,
+  "lng": -82.421289
+ },
+ {
+  "code": "SUN",
+  "name": "Yuengling Center",
+  "lat": 28.059245,
+  "lng": -82.406566
+ },
+ {
+  "code": "SVC",
+  "name": "Student Services Building",
+  "lat": 28.062479,
+  "lng": -82.412498
+ },
+ {
+  "code": "SWC",
+  "name": "Student Health & Wellness Center",
+  "lat": 28.059254,
+  "lng": -82.408245
+ },
+ {
+  "code": "TAR",
+  "name": "Theatre Arts Rehearsal Building",
+  "lat": 28.06395,
+  "lng": -82.414485
+ },
+ {
+  "code": "TAT",
+  "name": "Teaching Auditorium and Theatre I",
+  "lat": 28.063492,
+  "lng": -82.414487
+ },
+ {
+  "code": "THR",
+  "name": "Theatre II",
+  "lat": 28.063553,
+  "lng": -82.414879
+ },
+ {
+  "code": "UDI",
+  "name": "University Diagnostic Institute",
+  "lat": 28.057211,
+  "lng": -82.421238
+ },
+ {
+  "code": "ULH",
+  "name": "University Lecture Hall",
+  "lat": 28.060532,
+  "lng": -82.409802
+ },
+ {
+  "code": "UPB",
+  "name": "University Police",
+  "lat": 28.068369,
+  "lng": -82.408812
+ },
+ {
+  "code": "UTA",
+  "name": "University Technology Center I",
+  "lat": 28.057208,
+  "lng": -82.417316
+ },
+ {
+  "code": "UTB",
+  "name": "University Technology Center II",
+  "lat": 28.057264,
+  "lng": -82.418406
+ },
+ {
+  "code": "WSF",
+  "name": "",
+  "lat": 28.066521,
+  "lng": -82.415783
+ }
+]
