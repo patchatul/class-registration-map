@@ -56,7 +56,7 @@ Search a course, pick a section, and the app places each class building on a cam
 ### Plans
 - Several **plans** as tabs in the top bar: add, **double-click to rename**, delete.
 - **Saved automatically** in your browser (shown next to *Save PDF*).
-- **Save PDF:** class table with CRNs and conflicts, each day's walks, and online classes.
+- **Save PDF** looks like the app: landscape pages with the color week schedule, one page per day with the map (red dots + routes) next to that day's route, and the plan stats with every class card.
 
 ### Responsive
 - Desktop: search and plan on the left, map and schedule on the right.
@@ -77,7 +77,7 @@ Search a course, pick a section, and the app places each class building on a cam
 | UI components | [shadcn/ui](https://ui.shadcn.com/) (Radix Slot, class-variance-authority, clsx, tailwind-merge) | – | Button and Card |
 | Icons | [lucide-react](https://lucide.dev/) | 0.562 | Icons |
 | Map | [Leaflet](https://leafletjs.com/) + [react-leaflet](https://react-leaflet.js.org/) | 1.9 / 5.0 | Campus map, red dots, route lines |
-| PDF | [jsPDF](https://github.com/parallax/jsPDF) + [jspdf-autotable](https://github.com/simonbengtsson/jsPDF-AutoTable) | 4.2 / 5.0 | Save PDF, built in the browser |
+| PDF | [jsPDF](https://github.com/parallax/jsPDF) + [html-to-image](https://github.com/bubkoo/html-to-image) | 4.2 / 1.11 | Save PDF: pictures of the app placed on PDF pages, built in the browser |
 | Storage | Browser `localStorage` | – | Plans and cached walking routes |
 
 ### Backend (API proxy)
@@ -198,7 +198,8 @@ class-registration-map/
 │  │  ├─ useWalks.ts      React hook that loads routes for a plan
 │  │  ├─ colors.ts        Class color palette
 │  │  ├─ storage.ts       localStorage load/save
-│  │  └─ pdf.ts           PDF export (jsPDF + autotable)
+│  │  ├─ snapshot.ts      Takes pictures of app sections for the PDF
+│  │  └─ pdf.ts           Lays the pictures out on PDF pages (jsPDF)
 │  ├─ components/ui/      shadcn/ui Button, Card
 │  └─ index.css           Tailwind, USF theme colors, map pin styles
 └─ vite.config.ts         Registers the /api middleware
@@ -272,6 +273,7 @@ Times are 24-hour `"HH:MM"` strings.
 - **USF may change Banner.** If class search stops working, only `server/banner.ts` needs updating, and manual entry keeps working meanwhile.
 - **Plans are per browser.** Clearing site data removes them. Save a PDF to keep a copy.
 - Weekend classes are not shown on the map or grid.
+- **Save PDF switches the map through each day** while it takes pictures (a few seconds), and needs the map tiles to load, so it needs an internet connection.
 
 ---
 

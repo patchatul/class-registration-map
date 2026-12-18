@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import Header from "./Header";
 import ClassForm from "./ClassForm";
 import ClassList from "./ClassList";
@@ -10,7 +11,8 @@ import type { ClassItem, Day } from "./types";
 import { loadState, newPlan, saveState, storageAvailable } from "./lib/storage";
 import { DAYS, findConflicts, legsForDay, stopsForDay, todayAsDay } from "./lib/schedule";
 import { useWalks, walkFor } from "./lib/useWalks";
-import { exportPlanPdf } from "./lib/pdf";
+import { savePlanPdf, type PlanShots } from "./lib/pdf";
+import { capture, visible, waitForMap, type Shot } from "./lib/snapshot";
 import { fetchTerm } from "./lib/api";
 import { nextColor } from "./lib/colors";
 
@@ -94,6 +96,42 @@ function App() {
 
   const toggleSelect = (id: string) => setSelectedId((cur) => (cur === id ? null : id));
 
+  // Save PDF: take pictures of the app itself (week grid, each day's map + route, class list).
+  const mapRef = useRef<HTMLElement>(null);
+  const routeRef = useRef<HTMLElement>(null);
+  const weekRef = useRef<HTMLElement>(null);
+  const savePdf = async () => {
+    const originalDay = day;
+    const originalSelection = selectedId;
+    try {
+      flushSync(() => setSelectedId(null)); // no gold highlight in the pictures
+      const planEl = visible('[data-pdf="plan"]');
+      if (!weekRef.current || !planEl || !mapRef.current || !routeRef.current) return;
+      const summaryEl = planEl.querySelector<HTMLElement>("[data-pdf-summary]");
+      const cards: Shot[] = [];
+      for (const card of planEl.querySelectorAll<HTMLElement>("[data-pdf-card]")) cards.push(await capture(card));
+      const shots: PlanShots = {
+        week: await capture(weekRef.current),
+        summary: summaryEl ? await capture(summaryEl) : null,
+        cards,
+        days: [],
+      };
+      for (const d of DAYS) {
+        if (!classDays.has(d)) continue;
+        flushSync(() => setDay(d));
+        await waitForMap(mapRef.current, routeRef.current);
+        shots.days.push({ day: d, map: await capture(mapRef.current), route: await capture(routeRef.current) });
+      }
+      savePlanPdf(plan, term, shots);
+    } catch (e) {
+      console.error(e);
+      window.alert("Couldn't create the PDF. Check your connection and try again.");
+    } finally {
+      setDay(originalDay);
+      setSelectedId(originalSelection);
+    }
+  };
+
   const summary = (
     <PlanSummary
       classCount={classes.length}
@@ -122,7 +160,7 @@ function App() {
         onAdd={addPlan}
         onRename={renamePlan}
         onDelete={deletePlan}
-        onSavePdf={() => exportPlanPdf(plan)}
+        onSavePdf={savePdf}
         saveKey={JSON.stringify(plans)}
         canSave={storageAvailable}
       />
@@ -131,7 +169,7 @@ function App() {
         {/* Left panel: search + plan */}
         <aside className="flex flex-col gap-4 p-4 lg:w-[400px] lg:shrink-0 lg:overflow-y-auto lg:border-r lg:bg-white/60">
           <ClassForm onAdd={addClass} planClasses={classes} term={term} />
-          <div className="hidden lg:flex lg:flex-col lg:gap-4">
+          <div data-pdf="plan" className="hidden lg:flex lg:flex-col lg:gap-4">
             {summary}
             {list}
           </div>
@@ -140,6 +178,7 @@ function App() {
         {/* Main: map + schedule */}
         <main className="flex min-w-0 flex-1 flex-col gap-4 p-4 lg:overflow-y-auto">
           <MapView
+            sectionRef={mapRef}
             day={day}
             onDayChange={setDay}
             stops={today.stops}
@@ -151,6 +190,7 @@ function App() {
           />
           <div className="grid shrink-0 gap-4 xl:grid-cols-[minmax(300px,380px)_1fr]">
             <DayItinerary
+              sectionRef={routeRef}
               day={day}
               stops={today.stops}
               legs={today.legs}
@@ -160,6 +200,7 @@ function App() {
               onSelect={toggleSelect}
             />
             <WeekGrid
+              sectionRef={weekRef}
               classes={classes}
               conflicts={conflicts}
               selectedId={selectedId}
@@ -169,7 +210,7 @@ function App() {
             />
           </div>
           {/* On phones the plan summary and list come after the schedule */}
-          <div className="flex flex-col gap-4 lg:hidden">
+          <div data-pdf="plan" className="flex flex-col gap-4 lg:hidden">
             {summary}
             {list}
           </div>

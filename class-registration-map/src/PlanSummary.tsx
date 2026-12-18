@@ -36,7 +36,7 @@ function Stat({
 
 function PlanSummary({ classCount, credits, walkMinutes, issues }: PlanSummaryProps) {
   return (
-    <div className="grid grid-cols-2 gap-2">
+    <div data-pdf-summary className="grid grid-cols-2 gap-2">
       <Stat icon={<BookOpen size={12} />} label="Classes" value={String(classCount)} />
       <Stat icon={<GraduationCap size={12} />} label="Credits" value={credits ? String(credits) : "–"} />
       <Stat icon={<Footprints size={12} />} label="Walking / week" value={`${walkMinutes} min`} />

@@ -32,9 +32,10 @@ function ClassList({ classes, conflicts, selectedId, onSelect, onDelete }: Class
         return (
           <div
             key={c.id}
+            data-pdf-card
             onClick={() => onSelect(c.id)}
             className={`group relative flex cursor-pointer overflow-hidden rounded-xl border transition-shadow hover:shadow-md
-              ${selected ? "ring-2 ring-[var(--usf-gold)] shadow-md" : ""}`}
+              ${selected ? "ring-2 ring-(--usf-gold) shadow-md" : ""}`}
             style={{
               background: color.bg,
               borderColor: conflict ? "#fca5a5" : `${color.border}55`,
@@ -53,6 +54,7 @@ function ClassList({ classes, conflicts, selectedId, onSelect, onDelete }: Class
                   {c.title && <p className="text-xs text-muted-foreground truncate">{c.title}</p>}
                 </div>
                 <button
+                  data-pdf-hide
                   aria-label={`Delete ${classLabel(c)}`}
                   onClick={(e) => {
                     e.stopPropagation();

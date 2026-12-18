@@ -21,6 +21,7 @@ interface MapViewProps {
   classDays: Set<Day>;
   selectedId: string | null;
   onSelect: (id: string) => void;
+  sectionRef?: React.Ref<HTMLElement>;
 }
 
 const pinIcon = (label: string, selected: boolean) =>
@@ -36,14 +37,24 @@ function FitBounds({ points }: { points: [number, number][] }) {
   const key = JSON.stringify(points);
   useEffect(() => {
     const pts: [number, number][] = JSON.parse(key);
-    if (pts.length === 0) map.setView(USF_TAMPA_CENTER, 16);
-    else if (pts.length === 1) map.setView(pts[0], 17);
-    else map.fitBounds(pts, { padding: [60, 60], maxZoom: 18 });
+    if (pts.length === 0) map.setView(USF_TAMPA_CENTER, 16, { animate: false });
+    else if (pts.length === 1) map.setView(pts[0], 17, { animate: false });
+    else map.fitBounds(pts, { padding: [60, 60], maxZoom: 18, animate: false });
   }, [key, map]);
   return null;
 }
 
-function MapView({ day, onDayChange, stops, legs, walks, classDays, selectedId, onSelect }: MapViewProps) {
+function MapView({
+  day,
+  onDayChange,
+  stops,
+  legs,
+  walks,
+  classDays,
+  selectedId,
+  onSelect,
+  sectionRef,
+}: MapViewProps) {
   // One red dot per building; several classes in the same building share it ("1,3").
   const pins = useMemo(() => {
     const byCode = new Map<string, { building: Building; numbers: number[]; ids: string[] }>();
@@ -83,11 +94,12 @@ function MapView({ day, onDayChange, stops, legs, walks, classDays, selectedId, 
   }
 
   return (
-    <section className="relative h-[55vh] min-h-[320px] shrink-0 lg:h-[62vh] rounded-2xl overflow-hidden border shadow-sm bg-white z-0">
+    <section ref={sectionRef} className="relative h-[55vh] min-h-80 shrink-0 lg:h-[62vh] rounded-2xl overflow-hidden border shadow-sm bg-white z-0">
       <MapContainer center={USF_TAMPA_CENTER} zoom={16} className="h-full w-full" zoomControl={false}>
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          crossOrigin="anonymous" // lets Save PDF capture the map
         />
         <FitBounds points={pins.map((p) => [p.building.lat, p.building.lng])} />
 
@@ -131,7 +143,7 @@ function MapView({ day, onDayChange, stops, legs, walks, classDays, selectedId, 
       </MapContainer>
 
       {/* Day tabs + day summary over the map */}
-      <div className="pointer-events-none absolute inset-x-3 top-3 z-[1000] flex flex-wrap items-start justify-between gap-2">
+      <div className="pointer-events-none absolute inset-x-3 top-3 z-1000 flex flex-wrap items-start justify-between gap-2">
         <div
           role="tablist"
           aria-label="Day"
@@ -170,7 +182,7 @@ function MapView({ day, onDayChange, stops, legs, walks, classDays, selectedId, 
       </div>
 
       {/* Legend */}
-      <div className="absolute bottom-6 left-3 z-[1000] flex flex-wrap gap-x-3 gap-y-1 rounded-lg bg-white/95 px-2.5 py-1.5 text-[11px] shadow-md">
+      <div className="absolute bottom-6 left-3 z-1000 flex flex-wrap gap-x-3 gap-y-1 rounded-lg bg-white/95 px-2.5 py-1.5 text-[11px] shadow-md">
         <span className="flex items-center gap-1">
           <span className="size-3 rounded-full bg-[#d32f2f] ring-2 ring-white" /> Class building
         </span>

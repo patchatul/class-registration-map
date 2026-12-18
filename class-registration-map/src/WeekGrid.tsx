@@ -9,11 +9,20 @@ interface WeekGridProps {
   onSelect: (id: string) => void;
   day: Day;
   onDayChange: (day: Day) => void;
+  sectionRef?: React.Ref<HTMLElement>;
 }
 
 const HOUR_PX = 52;
 
-function WeekGrid({ classes, conflicts, selectedId, onSelect, day, onDayChange }: WeekGridProps) {
+function WeekGrid({
+  classes,
+  conflicts,
+  selectedId,
+  onSelect,
+  day,
+  onDayChange,
+  sectionRef,
+}: WeekGridProps) {
   const blocks = classes.flatMap((c) =>
     c.meetings.flatMap((m) =>
       m.start && m.end
@@ -43,7 +52,7 @@ function WeekGrid({ classes, conflicts, selectedId, onSelect, day, onDayChange }
   const height = hours.length * HOUR_PX;
 
   return (
-    <section className="min-w-0 rounded-2xl border bg-white p-4 shadow-sm">
+    <section ref={sectionRef} className="min-w-0 rounded-2xl border bg-white p-4 shadow-sm">
       <h2 className="mb-3">Week schedule</h2>
       <div className="overflow-x-auto">
         <div className="grid grid-cols-[3.25rem_repeat(5,minmax(5.5rem,1fr))] min-w-[32rem]">

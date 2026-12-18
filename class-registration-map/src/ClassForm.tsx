@@ -244,7 +244,7 @@ function ClassForm({ onAdd, planClasses, term }: ClassFormProps) {
     });
 
   return (
-    <section className="rounded-2xl border bg-white p-4 shadow-sm">
+    <section className="rounded-2xl border-2  border-(--usf-green) bg-white p-4 shadow-md">
           <div className="mb-3 flex items-baseline justify-between gap-2">
             <h2>Add a class</h2>
             <p className="text-xs text-muted-foreground">{term ? `${term} · ` : ""}Tampa + online</p>
@@ -277,7 +277,7 @@ function ClassForm({ onAdd, planClasses, term }: ClassFormProps) {
                 <ul
                   id="course-suggestions"
                   role="listbox"
-                  className="absolute z-[1100] mt-1 w-full max-h-72 overflow-y-auto rounded-xl border bg-white py-1 shadow-xl"
+                  className="absolute z-1100 mt-1 w-full max-h-72 overflow-y-auto rounded-xl border bg-white py-1 shadow-xl"
                 >
                   {suggestions.map((c, i) => (
                     <li

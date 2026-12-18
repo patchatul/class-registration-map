@@ -13,6 +13,7 @@ interface DayItineraryProps {
   classes: ClassItem[];
   selectedId: string | null;
   onSelect: (id: string) => void;
+  sectionRef?: React.Ref<HTMLElement>;
 }
 
 function LegLine({ leg, walk }: { leg: Leg; walk?: Walk }) {
@@ -45,13 +46,22 @@ function LegLine({ leg, walk }: { leg: Leg; walk?: Walk }) {
   );
 }
 
-function DayItinerary({ day, stops, legs, walks, classes, selectedId, onSelect }: DayItineraryProps) {
+function DayItinerary({
+  day,
+  stops,
+  legs,
+  walks,
+  classes,
+  selectedId,
+  onSelect,
+  sectionRef,
+}: DayItineraryProps) {
   const remote = classes.filter((c) =>
     c.meetings.some((m) => m.mode !== "in-person" && m.days.includes(day)),
   );
 
   return (
-    <section className="min-w-0 rounded-2xl border bg-white p-4 shadow-sm">
+    <section ref={sectionRef} className="min-w-0 self-start rounded-2xl border bg-white p-4 shadow-sm">
       <h2 className="mb-3">{DAY_NAMES[day]} route</h2>
 
       {stops.length === 0 && (
