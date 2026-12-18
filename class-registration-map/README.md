@@ -21,6 +21,7 @@ Search a course, pick a section, and the app places each class building on a cam
 - [API (dev server)](#api-dev-server)
 - [Data model](#data-model)
 - [Scripts](#scripts)
+- [Deploy to Vercel](#deploy-to-vercel)
 - [Known limitations](#known-limitations)
 - [Roadmap](#roadmap)
 - [Credits](#credits)
@@ -84,8 +85,8 @@ Search a course, pick a section, and the app places each class building on a cam
 
 | Area | Technology | Used for |
 | --- | --- | --- |
-| Runtime | Node.js 20+ (built-in `fetch`) | Runs inside the Vite dev/preview server |
-| Server code | `server/banner.ts` as a Vite plugin middleware | `/api/term`, `/api/courses`, `/api/sections` |
+| Runtime | Node.js 20+ (built-in `fetch`) | Vite dev/preview server locally, Vercel serverless functions when deployed |
+| Server code | `server/banner.ts` (Vite middleware) + `api/*.ts` (Vercel functions) | `/api/term`, `/api/courses`, `/api/sections` |
 | Caching | In-memory cache with time limits | Fewer requests to USF |
 
 ### Data and external services
@@ -175,8 +176,9 @@ Plans live in `localStorage` (`usf-class-map:plans:v1`); walking routes in `usf-
 
 ```
 class-registration-map/
+├─ api/                  Vercel serverless functions (term, courses, sections)
 ├─ server/
-│  └─ banner.ts           USF Banner client + /api handler (runs inside Vite)
+│  └─ banner.ts           USF Banner client + /api handler (used by Vite and Vercel)
 ├─ src/
 │  ├─ App.tsx             Layout, plan state, walks for the week
 │  ├─ Header.tsx          Top bar: plan tabs, auto-save status, Save PDF
@@ -202,7 +204,8 @@ class-registration-map/
 │  │  └─ pdf.ts           Lays the pictures out on PDF pages (jsPDF)
 │  ├─ components/ui/      shadcn/ui Button, Card
 │  └─ index.css           Tailwind, USF theme colors, map pin styles
-└─ vite.config.ts         Registers the /api middleware
+├─ vite.config.ts         Registers the /api middleware for dev/preview
+└─ vercel.json            Vercel build settings
 ```
 
 See [Tech stack](#tech-stack) for libraries and versions.
@@ -263,9 +266,36 @@ Times are 24-hour `"HH:MM"` strings.
 
 ---
 
+## Deploy to Vercel
+
+The app is ready for [Vercel](https://vercel.com/): the React app is built as static files, and the three `/api` routes run as Vercel serverless functions (`api/term.ts`, `api/courses.ts`, `api/sections.ts`). They use the same code as the dev server (`server/banner.ts`), so nothing else changes.
+
+1. Push the code to GitHub.
+2. In Vercel, click **Add New → Project** and import `class-registration-map`.
+3. Set **Root Directory** to `class-registration-map` (the app lives in that subfolder of the repo).
+4. Leave the rest as detected: framework **Vite**, build command `npm run build`, output `dist` (also set in `vercel.json`).
+5. Click **Deploy**. No environment variables or API keys are needed.
+
+Or from the command line, inside the app folder:
+
+```bash
+npm i -g vercel
+vercel        # first time: log in and link the project, creates a preview URL
+vercel --prod # deploy to production
+```
+
+**How the API behaves on Vercel**
+
+- Each function keeps its own short-lived cache and Banner session while it stays warm; a cold start simply opens a new session.
+- Responses carry `Cache-Control: s-maxage` headers (term 6 h, course list 1 h, sections 15 min), so Vercel's CDN answers repeat searches without calling USF.
+- `maxDuration` is 30 s in `vercel.json`, enough for a slow Banner reply.
+
+---
+
 ## Known limitations
 
-- **Course search needs the Vite server.** A plain static deploy of `dist/` has no `/api`, so only manual entry works there. Hosting the API (for example as Vercel or Netlify functions) is still to do.
+- **Course search needs a server.** It works with `npm run dev`, `npm run preview` and on Vercel (serverless functions in `api/`). A plain static host (GitHub Pages, etc.) has no `/api`, so only manual entry works there.
+- **USF could block cloud servers.** Class search on Vercel calls USF from Vercel's data center. If USF ever blocks those requests, search falls back to manual entry.
 - **Seat counts are not shown.** Banner's seat numbers in public search weren't reliable.
 - **Walking is building center to building center.** It ignores entrances, floors and elevators, so real times can be a few minutes longer.
 - **Public routing service.** routing.openstreetmap.de is a free community server. It's fine for personal use but may be slow or unavailable at times (the app falls back to estimates).
@@ -279,7 +309,7 @@ Times are 24-hour `"HH:MM"` strings.
 
 ## Roadmap
 
-- [ ] Host the `/api` proxy so the app works when deployed.
+- [x] Host the `/api` proxy so the app works when deployed (Vercel functions).
 - [ ] Phone polish: bottom sheet for the class list, larger touch targets, testing on iPhone and Android.
 - [ ] Choose a different term (e.g. Summer / Fall) when registration opens.
 - [ ] "Fit check" while picking a section: show the extra walking each section would add.

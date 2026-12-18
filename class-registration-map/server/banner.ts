@@ -262,19 +262,24 @@ function toSection(s: RawSection): SectionInfo | null {
 
 export async function handleApi(req: IncomingMessage, res: ServerResponse, next: () => void) {
   const url = new URL(req.url ?? "/", "http://localhost");
-  const send = (status: number, body: unknown) => {
+  const send = (status: number, body: unknown, cacheSeconds = 0) => {
     res.statusCode = status;
     res.setHeader("Content-Type", "application/json");
+    // Lets a CDN (e.g. Vercel) answer repeat searches without asking USF again.
+    res.setHeader(
+      "Cache-Control",
+      cacheSeconds ? `public, s-maxage=${cacheSeconds}, stale-while-revalidate=${cacheSeconds * 4}` : "no-store",
+    );
     res.end(JSON.stringify(body));
   };
   try {
     switch (url.pathname) {
       case "/api/term":
-        return send(200, await getUpcomingTerm());
+        return send(200, await getUpcomingTerm(), 6 * 3600);
       case "/api/courses":
-        return send(200, await searchCourses(url.searchParams.get("q") ?? ""));
+        return send(200, await searchCourses(url.searchParams.get("q") ?? ""), 3600);
       case "/api/sections":
-        return send(200, await getSections(url.searchParams.get("course") ?? ""));
+        return send(200, await getSections(url.searchParams.get("course") ?? ""), 900);
       default:
         return next();
     }
