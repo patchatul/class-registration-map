@@ -56,7 +56,7 @@ function Header({
 
         <nav
           aria-label="Plans"
-          className="order-3 md:order-none w-full md:w-auto md:flex-1 flex items-center gap-1.5 overflow-x-auto"
+          className="order-3 md:order-0 w-full md:w-auto md:flex-1 flex items-center gap-1.5 overflow-x-auto"
         >
           {plans.map((name, i) => {
             const active = i === activePlan;
