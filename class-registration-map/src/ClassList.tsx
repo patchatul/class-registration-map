@@ -33,9 +33,12 @@ function ClassList({ classes, conflicts, selectedId, onSelect, onDelete }: Class
           <div
             key={c.id}
             onClick={() => onSelect(c.id)}
-            className={`group relative flex cursor-pointer overflow-hidden rounded-xl border bg-white transition-shadow hover:shadow-md
-              ${selected ? "ring-2 ring-[var(--usf-gold)] shadow-md" : ""}
-              ${conflict ? "border-red-300" : ""}`}
+            className={`group relative flex cursor-pointer overflow-hidden rounded-xl border transition-shadow hover:shadow-md
+              ${selected ? "ring-2 ring-[var(--usf-gold)] shadow-md" : ""}`}
+            style={{
+              background: color.bg,
+              borderColor: conflict ? "#fca5a5" : `${color.border}55`,
+            }}
           >
             <span className="w-1.5 shrink-0" style={{ background: color.border }} />
             <div className="flex-1 p-3 min-w-0">
@@ -55,7 +58,7 @@ function ClassList({ classes, conflicts, selectedId, onSelect, onDelete }: Class
                     e.stopPropagation();
                     onDelete(c.id);
                   }}
-                  className="grid place-items-center size-7 shrink-0 rounded-md text-muted-foreground hover:bg-red-50 hover:text-red-600"
+                  className="grid place-items-center size-7 shrink-0 rounded-md text-muted-foreground hover:bg-white/70 hover:text-red-600"
                 >
                   <Trash2 size={15} />
                 </button>

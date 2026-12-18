@@ -1,5 +1,5 @@
 import { Button } from "./components/ui/button";
-import { Loader2, Plus, Search } from "lucide-react";
+import { Loader2, MapPin, Plus, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { ClassItem, CourseSuggestion, Day, SectionInfo } from "./types";
 import { BUILDINGS, findBuilding, parseLocation } from "./lib/buildings";
@@ -36,6 +36,10 @@ function courseQuery(input: string) {
   const m = text.match(/^([A-Z]{3}\d{0,4}[A-Z]?)/);
   return m && m[1].length >= 3 ? m[1] : "";
 }
+
+/** Same look as the course search box, used by every manual-entry field. */
+const FIELD =
+  "h-11 w-full rounded-xl border-2 border-primary/30 bg-white px-3 text-base outline-none transition-colors focus:border-primary";
 
 type Lookup =
   | { status: "idle" }
@@ -258,7 +262,7 @@ function ClassForm({ onAdd, planClasses, term }: ClassFormProps) {
                 type="text"
                 placeholder="Search a course, e.g. CDA 3103"
                 aria-label="Course"
-                className="h-11 w-full rounded-xl border-2 border-primary/30 bg-white pl-10 pr-3 text-base outline-none transition-colors focus:border-primary"
+                className={`${FIELD} pl-10`}
                 value={form.className}
                 onChange={(e) => onClassNameChange(e.target.value)}
                 onKeyDown={onKeyDown}
@@ -357,15 +361,22 @@ function ClassForm({ onAdd, planClasses, term }: ClassFormProps) {
               <>
                 {!form.online && (
                   <div>
+                    <div className="relative">
+                    <MapPin
+                      size={18}
+                      className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-primary"
+                    />
                     <input
                       type="text"
-                      placeholder="Building Name: CMC 141"
-                      className="border p-1 rounded w-full"
+                      placeholder="Building and room, e.g. CMC 141"
+                      aria-label="Building and room"
+                      className={`${FIELD} pl-10`}
                       list="usf-buildings"
                       value={form.location}
                       onChange={(e) => update("location", e.target.value)}
                       required
                     />
+                    </div>
                     <datalist id="usf-buildings">
                       {BUILDINGS.map((b) => (
                         <option key={b.code} value={`${b.code} `}>
@@ -392,18 +403,16 @@ function ClassForm({ onAdd, planClasses, term }: ClassFormProps) {
                       type="button"
                       aria-pressed={form.days.includes(day)}
                       onClick={() => toggleDay(day)}
-                      className={`px-2.5 py-1 border rounded text-sm
-                      ${
+                      className={`h-11 min-w-11 flex-1 rounded-xl border-2 text-sm transition-colors ${
                         form.days.includes(day)
                           ? "bg-primary text-primary-foreground border-primary"
-                          : "bg-white hover:bg-accent"
-                      }
-                    `}
+                          : "bg-white border-primary/30 hover:border-primary"
+                      }`}
                     >
                       {day}
                     </button>
                   ))}
-                  <label className="ml-1 flex items-center gap-1.5 whitespace-nowrap text-sm">
+                  <label className="ml-1 flex h-11 items-center gap-1.5 whitespace-nowrap text-sm">
                     <input
                       type="checkbox"
                       className="accent-primary size-4"
@@ -419,27 +428,27 @@ function ClassForm({ onAdd, planClasses, term }: ClassFormProps) {
                   </p>
                 )}
 
-                <div className="grid grid-cols-2 gap-1">
-                  <div>
-                    <label>Start Time:</label>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+                    Start time
                     <input
                       type="time"
-                      className="border p-1 rounded"
+                      className={`${FIELD} text-foreground`}
                       value={form.startTime}
                       onChange={(e) => update("startTime", e.target.value)}
                       required={!form.online}
                     />
-                  </div>
-                  <div>
-                    <label>End Time:</label>
+                  </label>
+                  <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+                    End time
                     <input
                       type="time"
-                      className="border p-1 rounded"
+                      className={`${FIELD} text-foreground`}
                       value={form.endTime}
                       onChange={(e) => update("endTime", e.target.value)}
                       required={!form.online}
                     />
-                  </div>
+                  </label>
                 </div>
               </>
             )}
